@@ -1,3 +1,41 @@
+/*
+ * Arduino Mega 2560 Wiring
+ *
+ * LoRa RFM95 (SPI)
+ *   SCK / SCLK  -> Mega pin 52
+ *   MOSI        -> Mega pin 51
+ *   MISO        -> Mega pin 50
+ *   CS / NSS    -> Mega pin 53
+ *   RST / RESET -> Mega pin 9
+ *   DIO0 / G0   -> Mega pin 2
+ *   GND         -> Mega GND
+ *   Power:      -> Mega 3.3V
+ *   Attach a 915MHz antenna before transmitting.
+ *
+ * BNO055 IMU (I2C; Adafruit breakout)
+ *   VIN         -> Mega 5V
+ *   GND         -> Mega GND
+ *   SDA         -> Mega pin 20 (SDA)
+ *   SCL         -> Mega pin 21 (SCL)
+ *   Temperature and acceleration are both read through I2C.
+ *
+ * Voltage Sensor Module (analog)
+ *   VCC         -> Mega 5V
+ *   GND         -> Mega GND
+ *   Analog OUT  -> Mega A1
+ *
+ * Current Sensor Module (analog; separate from voltage sensor)
+ *   VCC         -> Mega 5V
+ *   GND         -> Mega GND
+ *   Analog OUT (Curr)  -> Mega A0
+ *
+ *
+ * Raspberry Pi (USB serial)
+ *   Mega USB port -> Raspberry Pi USB port
+ *   Baud rate: 9600
+ *
+ */
+
 #include <Wire.h>
 #include <SPI.h>
 #include <RH_RF95.h>
@@ -53,7 +91,7 @@ void setup() {
 
   // Initialize BNO055
   if (!bno.begin()) {
-    Serial.println("Ooops, no BNO055 detected ... Check your wiring or I2C ADDR!"));
+    Serial.println("Ooops, no BNO055 detected ... Check your wiring or I2C ADDR!");
     while (1);
   }
 
